@@ -1,27 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141a3d">
   <title>Lock Picking</title>
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="game" aria-label="Lock Picking: tap when the pick touches the pin"></canvas>
-  <div id="hud">
-    <div id="stats" aria-live="polite"></div>
-    <button type="button" id="mute" class="icon" aria-label="Mute sound" aria-pressed="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg>
-    </button>
-  </div>
-  <div id="hint"></div>
-  <div id="overlay" class="show">
-    <div class="panel">
-      <h1 id="ovTitle">Lock Picking</h1>
-      <p id="ovText">Tap when the green pick touches the glowing pin.<br>Set five pins in a row to open the lock.<br>One miss and you start over.</p>
-      <button type="button" id="ovBtn" class="btn">Start</button>
+  <main id="app">
+    <section id="play" class="hidden" aria-label="Lock Picking game">
+      <header id="head">
+        <div class="stat"><span class="stat-label">Lock</span><span id="stat-lock" class="stat-value">1</span></div>
+        <div class="stat"><span class="stat-label">Pins</span><span id="stat-pins" class="stat-value">0 / 5</span></div>
+        <div class="stat"><span class="stat-label">Picks</span><span id="stat-picks" class="stat-value">🔑🔑</span></div>
+        <div class="stat"><span class="stat-label">Score</span><span id="stat-score" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">Speed</span><span id="stat-speed" class="stat-value">↻ 0°/s</span></div>
+        <div class="topbar">
+          <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+          </button>
+          <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="stage">
+        <canvas id="game" width="720" height="720" role="img"
+          aria-label="Padlock dial. A triangular pick spins around the ring; tap when it lines up with the star pin inside the dashed zone. Avoid tapping on the crossed decoy."></canvas>
+        <div id="banner" aria-hidden="true"></div>
+      </div>
+
+      <p id="log" aria-live="polite">Tap when the pick reaches the ★ pin.</p>
+      <p id="hint">Tap anywhere on the dial, click, or press <strong>Space</strong> when the triangular pick overlaps the <strong>★ pin</strong> in the dashed zone. Dead centre is a <strong>Perfect</strong>. Every set pin flips the spin and speeds it up. Never tap on the <strong>✕ decoy</strong> — and there is no penalty for letting the pick pass: wait for the next lap. <strong>Esc</strong> pause, <strong>M</strong> sound.</p>
+    </section>
+
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#141a3d"/><path d="M16 24v-4a10 10 0 0 1 20 0v4" fill="none" stroke="#c8cede" stroke-width="5"/><rect x="11" y="23" width="30" height="23" rx="6" fill="#ffb454"/><circle cx="26" cy="33" r="4" fill="#141a3d"/><rect x="24.4" y="35" width="3.2" height="6" rx="1.6" fill="#141a3d"/><path d="M26 23 L33 13 L36 17 L29 25 Z" fill="#2ee6c8"/></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">Lock Picking</h1>
+            <p class="pp-start-lead">One tap, perfect timing. A pick spins around the dial — tap the instant it lines up with the star pin, set every pin, and pop the shackle. Each lock you open spins faster than the last.</p>
+          </div>
+        </header>
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid meet" viewBox="0 0 480 150" aria-hidden="true"><rect width="480" height="150" fill="#141a3d"/><circle cx="90" cy="30" r="3" fill="#8ea2ff"/><circle cx="410" cy="24" r="2.5" fill="#8ea2ff"/><circle cx="360" cy="52" r="2" fill="#8ea2ff"/><path d="M196 62v-14a44 44 0 0 1 88 0v14" fill="none" stroke="#c8cede" stroke-width="15"/><rect x="176" y="58" width="128" height="82" rx="18" fill="#ffb454"/><circle cx="240" cy="94" r="17" fill="#141a3d"/><rect x="234" y="102" width="12" height="24" rx="6" fill="#141a3d"/><path d="M240 58 L282 8 L294 20 L254 66 Z" fill="#2ee6c8"/><path d="M118 118 l7-16 7 16-16-9h18z" fill="#ffd166"/><path d="M340 96 l14 14M354 96 l-14 14" stroke="#ff6b5e" stroke-width="7" stroke-linecap="round"/></svg>
+            <h2 class="pp-mode-title">Set every pin</h2>
+            <p class="pp-mode-text">Tap when the triangular pick overlaps the <strong>★ pin</strong>; dead centre scores a Perfect. Each pin flips the spin, speeds it up and moves the target. From the second lock a crossed <strong>✕ decoy</strong> appears — tapping there trips the alarm. <strong>Gentle</strong>: 4 pins, wide zone, 3 picks. <strong>Classic</strong>: 5 pins, 2 picks. <strong>Master ×1.5</strong>: 7 pins, narrow zone, two picks and no refills.</p>
+            <div class="pp-seg" role="group" aria-label="Mode">
+              <button type="button" data-mode="gentle">Gentle</button>
+              <button type="button" data-mode="classic">Classic</button>
+              <button type="button" data-mode="master">Master ×1.5</button>
+            </div>
+            <button id="btn-play" class="pp-btn primary" type="button">Pick the lock!</button>
+          </article>
+        </div>
+        <p id="record" class="pp-start-foot"></p>
+      </div>
+    </section>
+
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#141a3d"/><path d="M16 24v-4a10 10 0 0 1 20 0v4" fill="none" stroke="#c8cede" stroke-width="5"/><rect x="11" y="23" width="30" height="23" rx="6" fill="#ffb454"/><circle cx="26" cy="33" r="4" fill="#141a3d"/><rect x="24.4" y="35" width="3.2" height="6" rx="1.6" fill="#141a3d"/></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h2 id="ov-name" class="pp-title"></h2>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <div class="pp-actions">
+          <button id="ov-main" class="pp-btn primary" type="button">Continue</button>
+          <button id="ov-alt" class="pp-btn hidden" type="button">Finish</button>
+          <button id="ov-menu" class="pp-btn ghost" type="button">Back to start</button>
+        </div>
+      </div>
     </div>
-  </div>
-  <script src="script.js"></script>
+  </main>
+  <script src="game.js"></script>
 </body>
 </html>
