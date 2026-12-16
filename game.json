@@ -1,1 +1,76 @@
-{"$schema":"https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json","about":"Lock Picking is a one-button timing game about nerve and precision. A triangular pick spins around a padlock dial and a star pin waits inside a dashed zone: tap the instant the two line up to set the pin. Land dead centre for a Perfect worth double points, and build a streak for bonus points on every pin.\n\nEvery pin you set flips the direction of the spin, speeds it up and moves the target, so you can never settle into a rhythm. From the second lock a crossed decoy appears on the dial — tap there and the alarm costs you points and a pick. Open a lock and you can bank your score or push on to a faster one, with a fresh pick as your reward.\n\nThree modes cover every temperament: Gentle with four pins, a wide zone and three picks; Classic with five pins and two picks; and Master with seven pins, a narrow zone, two picks with no refills and 1.5x points. Your best score for each mode and your total locks opened are saved on your device.","author":"PewPlay","category":"Casual","controls":[{"action":"Set the pin when the pick lines up with the star","input":"Tap / Click the dial"},{"action":"Set the pin","input":"Space / Enter"},{"action":"Pause or resume","input":"Esc / P"},{"action":"Mute or unmute the sound","input":"M / Speaker button"}],"cover":"cover.png","description":"Tap at the exact moment the spinning pick lines up with the star pin in this free one-button timing game — set every pin, dodge the decoy and pop the shackle.","faq":[{"answer":"Yes, it is completely free and runs in your browser with no download or account.","question":"Is Lock Picking free to play?"},{"answer":"Yes. Tap anywhere on the dial at the right moment; it plays the same with touch, mouse or keyboard, in portrait and landscape.","question":"Can I play Lock Picking on a phone or tablet?"},{"answer":"A mistimed tap costs one pick and ends your streak, but the pins you already set stay set. Run out of picks and the run ends. Gentle gives you three picks, Classic two with a refill after each opened lock, and Master two with no refills at all.","question":"What happens if I miss?"},{"answer":"From the second lock (third in Gentle) a crossed square appears on the dial. Tapping while the pick is on it trips the alarm: you lose 100 points and a pick. Just let the pick pass it.","question":"What is the crossed decoy?"},{"answer":"Tapping within a couple of degrees of the gold centre tick is a Perfect worth 250 points instead of 100. Consecutive set pins build a streak that adds up to 10 bonus points per pin.","question":"How do Perfects and streaks work?"}],"howToPlay":"Tap the dial, click, or press Space when the spinning triangular pick overlaps the star pin in the dashed zone. Dead centre is a Perfect. Each set pin reverses the spin and speeds it up; set all the pins to pop the shackle, then choose the next, faster lock or bank your score. A mistimed tap costs one pick, and tapping on the crossed decoy trips the alarm. Letting the pick pass the pin costs nothing — wait for the next lap.","orientation":"any","playMode":"SinglePlayer","screenshots":["screenshots/1.png","screenshots/2.png","screenshots/3.png"],"tags":["timing","reflex","one tap","lock","precision"],"tips":["Tap a fraction before the pick reaches the star: it keeps moving while your finger comes down.","The dashed arc is your margin — the gold tick in its middle is the Perfect spot.","After each pin the spin reverses, so find the new star before you start timing.","There is no penalty for letting the pick pass: wait for the next lap if you are not sure.","Never tap on the crossed decoy, even by accident — the alarm costs 100 points and a pick.","Banking after a lock protects your score; pushing on earns a fresh pick but spins faster."],"title":"Lock Picking"}
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "about": "Lock Picking is a one-button timing game about nerve and precision. A triangular pick spins around a brass padlock dial and a star pin waits inside a dashed zone: tap the instant the two line up to set the pin. Land dead centre for a Perfect worth double points, and build a streak for bonus points on every pin.\n\nEvery pin you set flips the direction of the spin, speeds it up and moves the target, so you can never settle into a rhythm. From the second lock a crossed decoy appears on the dial — tap there and the alarm costs you points and a pick. Open a lock and you can bank your score or push on to a faster one, with a fresh pick as your reward.\n\nThree modes cover every temperament: Gentle with four pins, a wide zone and three picks; Classic with five pins and two picks; and Master with seven pins, a narrow zone, two picks with no refills and 1.5x points. Your best score for each mode and your total locks opened are saved on your device.",
+  "author": "PewPlay",
+  "category": "Casual",
+  "controls": [
+    {
+      "action": "Set the pin when the pick lines up with the star",
+      "input": "Tap / Click the dial"
+    },
+    {
+      "action": "Set the pin",
+      "input": "Space / Enter"
+    },
+    {
+      "action": "Mute or unmute the sound",
+      "input": "M / Speaker button"
+    },
+    {
+      "input": "Red button, top right",
+      "action": "Fullscreen on/off, also from the menu"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause or resume (in fullscreen, Esc leaves fullscreen)"
+    }
+  ],
+  "cover": "cover.png",
+  "description": "Tap at the exact moment the spinning pick lines up with the star pin on a brass padlock — set every pin, dodge the decoy and pop the shackle. Free one-button timing game.",
+  "faq": [
+    {
+      "answer": "Yes, it is completely free and runs in your browser with no download or account.",
+      "question": "Is Lock Picking free to play?"
+    },
+    {
+      "answer": "Yes. Tap anywhere on the dial at the right moment; it plays the same with touch, mouse or keyboard, in portrait and landscape.",
+      "question": "Can I play Lock Picking on a phone or tablet?"
+    },
+    {
+      "answer": "A mistimed tap costs one pick and ends your streak, but the pins you already set stay set. Run out of picks and the run ends. Gentle gives you three picks, Classic two with a refill after each opened lock, and Master two with no refills at all.",
+      "question": "What happens if I miss?"
+    },
+    {
+      "answer": "From the second lock (third in Gentle) a crossed square appears on the dial. Tapping while the pick is on it trips the alarm: you lose 100 points and a pick. Just let the pick pass it.",
+      "question": "What is the crossed decoy?"
+    },
+    {
+      "answer": "Tapping within a couple of degrees of the gold centre tick is a Perfect worth 250 points instead of 100. Consecutive set pins build a streak that adds up to 10 bonus points per pin.",
+      "question": "How do Perfects and streaks work?"
+    }
+  ],
+  "howToPlay": "Tap the dial, click, or press Space when the spinning triangular pick overlaps the star pin in the dashed zone; the scoreboard at the top shows your score, pins set and picks left. Dead centre is a Perfect. Each set pin reverses the spin and speeds it up; set all the pins to pop the shackle, then choose the next, faster lock or bank your score. A mistimed tap costs one pick, and tapping on the crossed decoy trips the alarm. Letting the pick pass the pin costs nothing — wait for the next lap. The red button at the top right switches fullscreen on and off, also from the menu.",
+  "orientation": "any",
+  "playMode": "SinglePlayer",
+  "screenshots": [
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
+  ],
+  "tags": [
+    "timing",
+    "reflex",
+    "one tap",
+    "lock",
+    "precision"
+  ],
+  "tips": [
+    "Tap a fraction before the pick reaches the star: it keeps moving while your finger comes down.",
+    "The dashed arc is your margin — the gold tick in its middle is the Perfect spot.",
+    "After each pin the spin reverses, so find the new star before you start timing.",
+    "There is no penalty for letting the pick pass: wait for the next lap if you are not sure.",
+    "Never tap on the crossed decoy, even by accident — the alarm costs 100 points and a pick.",
+    "Banking after a lock protects your score; pushing on earns a fresh pick but spins faster."
+  ],
+  "title": "Lock Picking"
+}
