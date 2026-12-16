@@ -84,7 +84,11 @@
           open: 0, flash: null, over: false, lastOff: null };
     frozen = false;
     $('start').classList.add('hidden');
-    $('play').classList.remove('hidden');
+    $('stage').classList.remove('hidden');
+    $('hud-mode').classList.remove('hidden');
+    $('scoreboard').classList.remove('hidden');
+    $('log').classList.remove('hidden');
+    $('btn-pause').classList.remove('hidden');
     hideOverlay();
     newLock(1);
     startLoop();
@@ -100,11 +104,12 @@
   function hud() {
     if (!S) return;
     var m = MODES[mode];
-    $('stat-lock').textContent = S.lock;
-    $('stat-pins').textContent = S.set + ' / ' + m.pins + ' ' + '●'.repeat(S.set) + '○'.repeat(m.pins - S.set);
+    $('hud-mode-name').textContent = m.label + ' · Lock ' + S.lock;
+    $('stat-pins').textContent = 'PINS ' + S.set + ' / ' + m.pins;
+    $('hud-streak').textContent = S.streak > 1 ? 'Streak ×' + S.streak : 'Set the ★ pin';
     $('stat-picks').textContent = S.picks > 0 ? '🔑'.repeat(S.picks) : '—';
     $('stat-score').textContent = S.score;
-    $('stat-speed').textContent = (S.dir > 0 ? '↻ ' : '↺ ') + Math.round(speedFor()) + '°/s';
+    $('stat-speed').textContent = (S.dir > 0 ? '↻ ' : '↺ ') + Math.round(speedFor()) + '°/s · tap on the ★ pin';
   }
   function recordLine() {
     var parts = [];
@@ -149,11 +154,11 @@
     var bonus = Math.round(500 * m.mult);
     S.score += bonus; S.opened++; locksTotal++;
     if (m.refill !== false && S.picks < m.picks) S.picks++;  // a fresh pick for the next lock (not in Master)
-    saveBest(); hud(); sndOpen(); banner('🔓 Open! +' + bonus);
+    saveBest(); hud(); sndOpen(); banner('Open! +' + bonus);
     log('Lock ' + S.lock + ' open! Bonus +' + bonus + '.');
     setTimeout(function () {
       if (!S || S.over) return;
-      showOverlay('next', MODES[mode].label + ' · lock ' + S.lock + ' open', '🔓 Shackle popped!',
+      showOverlay('next', MODES[mode].label + ' · lock ' + S.lock + ' open', 'Shackle popped!',
         'Score ' + S.score + ' · Perfects ' + S.perfects + ' · picks left ' + S.picks +
         '.\nLock ' + (S.lock + 1) + ' spins faster. Keep going, or bank your score?',
         'Next lock', 'Bank & finish');
@@ -224,7 +229,7 @@
       i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
     }
     ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
-    ctx.lineWidth = 2.5; ctx.strokeStyle = '#141a3d'; ctx.stroke();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = '#0e2e2a'; ctx.stroke();
   }
   function draw(now) {
     var W = cv.width, cx = W / 2, cy = W * 0.54, R = W * 0.335;
@@ -241,33 +246,33 @@
     ctx.beginPath();
     ctx.arc(R * 0.58, 0, R * 0.58, Math.PI, 0);
     ctx.lineTo(R * 1.16, R * 0.34);
-    ctx.strokeStyle = light ? '#7d8aa5' : '#c8cede'; ctx.lineWidth = W * 0.052; ctx.lineCap = 'round';
+    ctx.strokeStyle = light ? '#7d8aa5' : '#cfd8d2'; ctx.lineWidth = W * 0.052; ctx.lineCap = 'round';
     ctx.stroke();
     ctx.restore();
 
     /* padlock body */
     var body = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.5, R * 0.2, cx, cy, R * 1.25);
-    body.addColorStop(0, '#ffc978'); body.addColorStop(0.55, '#ffb454'); body.addColorStop(1, '#e08a2e');
+    body.addColorStop(0, '#f4c46a'); body.addColorStop(0.55, '#e8a33d'); body.addColorStop(1, '#b96f1e');
     ctx.beginPath(); ctx.arc(cx, cy, R * 1.16, 0, Math.PI * 2);
     ctx.fillStyle = body; ctx.fill();
-    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(20,26,61,.55)'; ctx.stroke();
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(46,28,8,.55)'; ctx.stroke();
 
     /* dial face */
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
-    ctx.fillStyle = light ? '#fdf6e9' : '#141a3d'; ctx.fill();
-    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(20,26,61,.35)'; ctx.stroke();
+    ctx.fillStyle = light ? '#fdf6e9' : '#0d2b28'; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(46,28,8,.35)'; ctx.stroke();
 
     /* tick marks */
     for (var d = 0; d < 360; d += 15) {
       var big = d % 90 === 0;
       var p1 = pos(cx, cy, R * (big ? 0.9 : 0.94), d), p2 = pos(cx, cy, R * 0.985, d);
       ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]);
-      ctx.strokeStyle = light ? 'rgba(20,26,61,.4)' : 'rgba(200,206,222,.45)';
+      ctx.strokeStyle = light ? 'rgba(46,28,8,.4)' : 'rgba(207,216,210,.45)';
       ctx.lineWidth = big ? 4 : 2; ctx.stroke();
     }
 
     /* track */
-    arc(cx, cy, R * 0.8, 0, 360, light ? 'rgba(20,26,61,.14)' : 'rgba(200,206,222,.18)', W * 0.03);
+    arc(cx, cy, R * 0.8, 0, 360, light ? 'rgba(46,28,8,.14)' : 'rgba(207,216,210,.18)', W * 0.03);
 
     /* decoy: hatched coral arc + crossed square */
     if (S.decoy !== null && S.open === 0) {
@@ -317,8 +322,8 @@
 
     /* keyhole hub */
     ctx.beginPath(); ctx.arc(cx, cy, R * 0.17, 0, Math.PI * 2);
-    ctx.fillStyle = light ? '#141a3d' : '#0a0f2a'; ctx.fill();
-    ctx.lineWidth = 3; ctx.strokeStyle = '#ffb454'; ctx.stroke();
+    ctx.fillStyle = light ? '#0e2e2a' : '#08201d'; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = '#e8a33d'; ctx.stroke();
     ctx.beginPath(); ctx.arc(cx, cy - R * 0.035, R * 0.055, 0, Math.PI * 2);
     ctx.fillStyle = '#ffd166'; ctx.fill();
     ctx.fillStyle = '#ffd166';
@@ -332,7 +337,7 @@
       var pp = pos(cx, cy, R * 0.55, 180 + (i - (m.pins - 1) / 2) * 17);
       ctx.beginPath(); ctx.arc(pp[0], pp[1], W * 0.02, 0, Math.PI * 2);
       if (i < S.set) { ctx.fillStyle = '#2ee6c8'; ctx.fill(); }
-      ctx.lineWidth = 2.5; ctx.strokeStyle = light ? 'rgba(20,26,61,.55)' : 'rgba(200,206,222,.7)'; ctx.stroke();
+      ctx.lineWidth = 2.5; ctx.strokeStyle = light ? 'rgba(46,28,8,.55)' : 'rgba(207,216,210,.7)'; ctx.stroke();
       if (i < S.set) {
         ctx.beginPath();
         ctx.moveTo(pp[0] - W * 0.01, pp[1]); ctx.lineTo(pp[0] - W * 0.003, pp[1] + W * 0.008);
@@ -363,19 +368,20 @@
   /* ---------- input ---------- */
   $('stage').addEventListener('pointerdown', function (e) { e.preventDefault(); tap(e.timeStamp); });
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && fsElement()) return; // Esc leaves fullscreen, no pause
     if (e.key === 'm' || e.key === 'M') { toggleSound(); return; }
     if (overlayKind) {
       if (e.key === 'Escape' && overlayKind === 'pause') resume();
       return;
     }
-    if (!$('play').classList.contains('hidden') && S && !S.over) {
+    if (!$('stage').classList.contains('hidden') && S && !S.over) {
       if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) tap(performance.now()); }
       else if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') pause();
     }
   });
   function pause() {
     if (!S || S.over || overlayKind) return;
-    showOverlay('pause', 'Paused', '⏸ Take a breath',
+    showOverlay('pause', 'Paused', 'Take a breath',
       'Lock ' + S.lock + ' · ' + S.set + ' of ' + MODES[mode].pins + ' pins set · score ' + S.score + '.',
       'Resume', null);
   }
@@ -407,7 +413,11 @@
   });
   $('ov-menu').addEventListener('click', function () {
     hideOverlay(); S = null; cancelAnimationFrame(raf);
-    $('play').classList.add('hidden');
+    $('stage').classList.add('hidden');
+    $('hud-mode').classList.add('hidden');
+    $('scoreboard').classList.add('hidden');
+    $('log').classList.add('hidden');
+    $('btn-pause').classList.add('hidden');
     $('start').classList.remove('hidden');
     recordLine();
   });
@@ -423,6 +433,34 @@
     });
   }
   window.addEventListener('pewplay-theme', function () { draw(performance.now()); });
+
+
+  /* ---------- fullscreen: red button in-game, also in the menu ---------- */
+  /* iPhone Safari has no element fullscreen: button stays hidden.        */
+  /* If the request is refused (iframe without allowfullscreen) it hides. */
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function () {
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
+    btnFs.blur();
+  });
 
   segSync(); soundBtn(); recordLine();
 
@@ -452,7 +490,7 @@
       } else if (kind === 'open') {
         S.lock = 2; S.set = MODES[mode].pins; S.score = 2100; S.opened = 2; S.perfects = 3;
         S.angle = 128; S.target = 128; S.decoy = null; S.open = 1;
-        banner('🔓 Open! +500');
+        banner('Open! +500');
         log('Lock 2 open! Bonus +500.');
       } else {
         S.lock = 1; S.set = 2; S.score = 460; S.picks = MODES[mode].picks;
