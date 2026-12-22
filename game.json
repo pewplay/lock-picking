@@ -26,8 +26,17 @@
     }
   ],
   "cover": "cover.png",
-  "description": "Tap at the exact moment the spinning pick lines up with the star pin on a brass padlock — set every pin, dodge the decoy and pop the shackle. Free one-button timing game.",
+  "seoTitle": "Lock Picking: One-Button Timing Game Online",
+  "description": "Lock Picking is a free browser timing game: tap when the spinning pick meets the star pin, avoid the decoy and pop the brass padlock.",
   "faq": [
+    {
+      "question": "How do you play the Lock Picking game?",
+      "answer": "Watch the pick circle the dial and tap at the moment it lines up with the star. Repeat for every pin while the direction flips and the speed climbs, and keep an eye on your remaining picks."
+    },
+    {
+      "question": "How do you get a Perfect in Lock Picking?",
+      "answer": "Tap right at the gold tick in the middle of the dashed arc. Tapping a fraction early helps, since the pick keeps moving while your finger comes down."
+    },
     {
       "answer": "Yes, it is completely free and runs in your browser with no download or account.",
       "question": "Is Lock Picking free to play?"
@@ -49,7 +58,7 @@
       "question": "How do Perfects and streaks work?"
     }
   ],
-  "howToPlay": "Tap the dial, click, or press Space when the spinning triangular pick overlaps the star pin in the dashed zone; the scoreboard at the top shows your score, pins set and picks left. Dead centre is a Perfect. Each set pin reverses the spin and speeds it up; set all the pins to pop the shackle, then choose the next, faster lock or bank your score. A mistimed tap costs one pick, and tapping on the crossed decoy trips the alarm. Letting the pick pass the pin costs nothing — wait for the next lap. The red button at the top right switches fullscreen on and off, also from the menu.",
+  "howToPlay": "In Lock Picking, you set every pin by timing your tap as the spinning pick crosses the star pin in the dashed zone. Tap or click the dial, or press Space. Hitting dead centre is a Perfect worth double points, and streaks add bonus points. Each set pin reverses and speeds up the spin and moves the target.\n\nSet all pins to open the lock, then bank your score or try a faster one. A mistimed tap costs a pick, but letting the pick pass costs nothing. Avoid tapping on the crossed decoy, which costs points and a pick. The run ends when your picks are gone. Gentle has four pins and three picks, Classic five pins and two picks, and Master seven pins with 1.5x points.",
   "orientation": "any",
   "playMode": "SinglePlayer",
   "screenshots": [
